@@ -118,32 +118,40 @@ $\Hessian_f(\vectx)\leq0$ % (как симметричная матрица)
 	s.t.\;&\vectg(\vectx)= \vectc  &
 	s.t.\;&\vectg(\vectx)= \vectc 
 \end{align*}
-Функция Лагранжа
+Функция Лагранжа в матричном виде
 \[
 	\Lagrange(\vectx,\vectlambda)=f(\vectx)-
 	\vectlambda^\top(\vectg(\vectx)-\vectc)
 \]
 \textbf{Необходимые условия} (локального) условного экстремума 
 в задачах \eqref{MaxMinEqualityConstraintOptmization}
-\[
+\begin{equation}\label{FOC-EqualityConstraintOptmization}
 	\left\{\begin{aligned}
 		\Lagrange'_{x_i}&=0 & i&=1,\ldots,n\\
 		\Lagrange'_{\lambda_j}&=0  & j&=1,\ldots,k
 	\end{aligned}\right.
-\]
+\end{equation}
 Гессиан для функции Лагранжа (симметричная матрица)
+% \begin{equation}\label{BorderedHessian}
+% 	\underset{(n+k)\times(n+k)}{\BordHessian_\Lagrange}=\begin{pmatrix}
+% 		\frac{\partial^2 \Lagrange}{\partial x_i\partial x_j} & | &\frac{\partial^2 \Lagrange}{\partial x_i\partial \lambda_l} \\
+% 		-- & + & -- \\
+% 		\frac{\partial^2 \Lagrange}{\partial \lambda_s\partial x_j} & | &
+% 		\frac{\partial^2 \Lagrange}{\partial \lambda_s\partial \lambda_l}
+%    \end{pmatrix}
+% \end{equation}
 \begin{equation}\label{BorderedHessian}
 	\underset{(n+k)\times(n+k)}{\BordHessian_\Lagrange}=\begin{pmatrix}
-		\frac{\partial^2 \Lagrange}{\partial x_i\partial x_j} & | &\frac{\partial^2 \Lagrange}{\partial x_i\partial \lambda_l} \\
+		\Lagrange''_{x_i x_j} & | & \Lagrange''_{x_i \lambda_l} \\
 		-- & + & -- \\
-		\frac{\partial^2 \Lagrange}{\partial \lambda_s\partial x_j} & | &
-		\frac{\partial^2 \Lagrange}{\partial \lambda_s\partial \lambda_l}
+		\Lagrange''_{\lambda_s x_j} & | &
+		\Lagrange''_{\lambda_s \lambda_l}
    \end{pmatrix}
 \end{equation}
 Из определения функции Лагранжа
 \begin{itemize}
-	\item \(\frac{\partial^2 \Lagrange}{\partial \lambda_s\partial \lambda_l}=0\)
-	\item \(\frac{\partial^2 \Lagrange}{\partial \lambda_s\partial x_j}=-\frac{\partial g_s}{\partial x_j}\)
+	\item \(\Lagrange''_{\lambda_s \lambda_l}=0\)
+	\item \( \Lagrange''_{\lambda_s x_j}=-(g_s)'_{x_j}\)
 \end{itemize}
 % Явный вид гессиана
 % \begin{equation}\label{BorderedHessian}
@@ -172,36 +180,54 @@ $\Hessian_f(\vectx)\leq0$ % (как симметричная матрица)
 % 		-\frac{\partial g_k}{\partial x_n} & 0 & \cdots & 0\\
 % 	\end{pmatrix}
 % \end{equation}
-Пусть $\Minor_{i}$ ($i=1,...,n+k$) -- главный минор матрицы $\BordHessian_\Lagrange$, 
+
+
+
+Пусть \(\hat{\vectx}, \hat{\vectlambda}\) -- решение системы 
+\eqref{FOC-EqualityConstraintOptmization} (м.б. неединственно!)
+и \(\Minor_{i}\) (\(i=1,...,n+k\)) -- главный минор матрицы \(\BordHessian_\Lagrange(\hat{\vectx}, \hat{\vectlambda})\), 
 образованный строками и столбцами с индексами $i,i+1,...,n+k$.
 
-\begin{teorema}[Достаточные условия минимума]\label{EqualityConstraintMinSufficientCondition}
-Пусть точка $\hat{\vectx}$ удовлетворяет необходимым условия экстремума и в точке 
-ранг матрицы $(\frac{\partial g_j}{\partial x_i})$ максимален.\\
-Тогда достаточным условием локального минимума является выполнение неравенств
-\begin{align}\label{EqualityConstraintMinSignSufficientCondition}
-	(-1)^k\Minor_i(\hat{\vectx},\hat{\vectlambda})&>0 & 
-	i&=1,\ldots,n-k.
-\end{align}
-\end{teorema}
-\begin{remark}
-Условие \eqref{EqualityConstraintMinSignSufficientCondition} означает, что
-все миноры $\Minor_1,\ldots,\Minor_{n-k}$ имеют знак $(-1)^k$.
-\end{remark}
+\textbf{Достаточные условия} в терминах знаков последовательности
+миноров \(\Minor_1,\ldots,\Minor_{n-k}\). Пусть в точке \(\hat{\vectx}\)
+ранг матрицы $(\frac{\partial g_j}{\partial x_i})$ максимален. Тогда
 
-\begin{teorema}[Достаточные условия максимума]\label{EqualityConstraintMaxSufficientCondition}
-Пусть в точке $\hat{\vectx}$  ранг матрицы $(\frac{\partial g_j}{\partial x_i})$ максимален и 
-эта точка удовлетворяет необходимым условия экстремума.\\
-Тогда достаточным условием наличия локального максимума является выполнение неравенств
-\begin{align}\label{EqualityConstraintMaxSignSufficientCondition}
-	(-1)^n(-1)^{i-1}\Minor_i(\hat{\vectx},\hat{\vectlambda})&>0 & 
-	i&=1,\ldots,n-k.
-\end{align}
-\end{teorema}
-\begin{remark}
-Условие \eqref{EqualityConstraintMaxSignSufficientCondition} означает чередование знаков
-в последовательности миноров $\Minor_1,\ldots,\Minor_{n-k}$, начиная со знака $(-1)^n$.
-\end{remark}
+\begin{center}
+	\begin{tabular}{c|c|c|c|c}
+		& \(\Minor_1\) & \(\Minor_2\) & \(\cdots\) & \(\Minor_{n-k}\) \\ \hline
+		(loc)\(\min\) & \((-1)^k\) & \((-1)^k\) & \(\cdots\) & \((-1)^k\) \\ 
+		(loc)\(\max\) & \((-1)^n\) & \((-1)^{n+1}\) & \(\cdots\) & \((-1)^{n+k-1}\) \\ \hline
+		нет extr & \multicolumn{4}{c}{иначе} \\ \hline
+	\end{tabular}
+\end{center}
+
+% \begin{teorema}[Достаточные условия минимума]\label{EqualityConstraintMinSufficientCondition}
+% Пусть точка $\hat{\vectx}$ удовлетворяет необходимым условия экстремума и в точке 
+% ранг матрицы $(\frac{\partial g_j}{\partial x_i})$ максимален.\\
+% Тогда достаточным условием локального минимума является выполнение неравенств
+% \begin{align}\label{EqualityConstraintMinSignSufficientCondition}
+% 	(-1)^k\Minor_i(\hat{\vectx},\hat{\vectlambda})&>0 & 
+% 	i&=1,\ldots,n-k.
+% \end{align}
+% \end{teorema}
+% \begin{remark}
+% Условие \eqref{EqualityConstraintMinSignSufficientCondition} означает, что
+% все миноры $\Minor_1,\ldots,\Minor_{n-k}$ имеют знак $(-1)^k$.
+% \end{remark}
+
+% \begin{teorema}[Достаточные условия максимума]\label{EqualityConstraintMaxSufficientCondition}
+% Пусть в точке $\hat{\vectx}$  ранг матрицы $(\frac{\partial g_j}{\partial x_i})$ максимален и 
+% эта точка удовлетворяет необходимым условия экстремума.\\
+% Тогда достаточным условием наличия локального максимума является выполнение неравенств
+% \begin{align}\label{EqualityConstraintMaxSignSufficientCondition}
+% 	(-1)^n(-1)^{i-1}\Minor_i(\hat{\vectx},\hat{\vectlambda})&>0 & 
+% 	i&=1,\ldots,n-k.
+% \end{align}
+% \end{teorema}
+% \begin{remark}
+% Условие \eqref{EqualityConstraintMaxSignSufficientCondition} означает чередование знаков
+% в последовательности миноров $\Minor_1,\ldots,\Minor_{n-k}$, начиная со знака $(-1)^n$.
+% \end{remark}
 Рассмотрим два частных случая:
 \begin{itemize}
 	\item \(n=2,k=1\) (две переменных при одном ограничении). Тогда 
