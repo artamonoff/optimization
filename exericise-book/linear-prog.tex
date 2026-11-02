@@ -89,6 +89,70 @@
 \end{align*}
 \end{exercise}
 
+\begin{exercise}
+Решите задачу линейного программирования в виде
+\begin{gather*}
+	\max c^\top\vectx \\
+	s.t.\left\{\begin{aligned} \matrixA\vectx&\leq\vectb \\ \vectx&\geq0 \end{aligned}\right.
+\end{gather*}
+для следующих матриц
+\begin{align*}
+	1)\;\matrixA&=\begin{pmatrix}
+		2 & 1 & 1 \\ 1 & 1 & 2
+	\end{pmatrix} & \vectc&=\begin{pmatrix}
+		1 \\ 2 \\ 2
+	\end{pmatrix} & \vectb&=\begin{pmatrix}
+		10 \\ 12
+	\end{pmatrix} \\
+	2)\;\matrixA&=\begin{pmatrix}
+		1 & 2 & 0 \\ 2 & 1 & 3 \\ 1 & 3 & 3 \\ 0 & 2 & 1
+	\end{pmatrix} & \vectc&=\begin{pmatrix}
+		0 \\ 1 \\ 2
+	\end{pmatrix} & \vectb&=\begin{pmatrix}
+		20 \\ 10 \\ 15 \\ 10
+	\end{pmatrix} \\
+	3)\;\matrixA&=\begin{pmatrix}
+		1 & 1 & 2 & 3 \\ 2 & 0 & 1 & 1
+	\end{pmatrix} & \vectc&=\begin{pmatrix}
+		1 \\ 0 \\ 1 \\ 2
+	\end{pmatrix} & \vectb&=\begin{pmatrix}
+		15 \\ 20
+	\end{pmatrix}
+\end{align*}
+\end{exercise}
+
+\begin{exercise}
+Решите задачу линейного программирования в виде
+\begin{gather*}
+	\min c^\top\vectx \\
+	s.t.\left\{\begin{aligned} \matrixA\vectx&\geq\vectb \\ \vectx&\geq0 \end{aligned}\right.
+\end{gather*}
+для следующих матриц
+\begin{align*}
+	1)\;\matrixA&=\begin{pmatrix}
+		1 & 2 & 1 \\ 2 & 1 & 3
+	\end{pmatrix} & \vectc&=\begin{pmatrix}
+		2 \\ 1 \\ 1
+	\end{pmatrix} & \vectb&=\begin{pmatrix}
+		15 \\ 20
+	\end{pmatrix} \\
+	2)\;\matrixA&=\begin{pmatrix}
+		1 & 2 & 1 \\ 3 & 2 & 2 \\ 0 & 1 & 1 \\ 0 & 2 & 1
+	\end{pmatrix} & \vectc&=\begin{pmatrix}
+		0 \\ 1 \\ 2
+	\end{pmatrix} & \vectb&=\begin{pmatrix}
+		20 \\ 10 \\ 15 \\ 10
+	\end{pmatrix} \\
+	3)\;\matrixA&=\begin{pmatrix}
+		1 & 2 & 3 & 1 \\ 3 & 1 & 1 & 2
+	\end{pmatrix} & \vectc&=\begin{pmatrix}
+		3 \\ 1 \\ 2 \\ 0
+	\end{pmatrix} & \vectb&=\begin{pmatrix}
+		30 \\ 25
+	\end{pmatrix}
+\end{align*}
+\end{exercise}
+
 % \begin{exercise}
 % Рассмотрим задачу линейного программирование в матричном виде 
 % \begin{gather*}
